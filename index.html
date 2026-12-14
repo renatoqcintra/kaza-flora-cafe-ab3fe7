@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaza Flora &amp; Café</title>
+<meta name="description" content="Kaza Flora &amp; Café — Floricultura — em Jardim Sumare, Araçatuba — nota 4,7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231f3328%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%23f4efe2%22%3EKF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;500;600;700&family=Sen:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#1f3328; --fg:#f4efe2; --muted:#b9b09f; --line:#3c5346; --petal:#d77b66; --leaf:#94b58c; --display:'Petrona', Georgia, serif; --body:'Sen', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.6rem;color:var(--leaf)}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.95rem;letter-spacing:.04em}
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0}}
+.eyebrow{display:inline-block;color:var(--petal);font-family:var(--display);font-style:italic;margin-bottom:18px;letter-spacing:.04em}
+h1{font-family:var(--display);font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;margin:0 0 22px;color:#fff;font-weight:400}
+.name-long{font-size:clamp(2rem,4vw,3rem)}
+.intro{font-size:1.1rem;color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;padding:14px 26px;background:var(--petal);color:#fff;border-radius:0;text-decoration:none;font-weight:500;border:none;cursor:pointer;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+.btn.outline{background:transparent;border:1px solid var(--petal);color:var(--petal)}
+.hero-photo,.hero-fallback{aspect-ratio:1/1;background:var(--line);overflow:hidden}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:5rem;color:var(--leaf)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.proof{margin-top:18px;color:var(--leaf);font-family:var(--display);font-style:italic}
+.proof strong{color:var(--petal);font-weight:700}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;color:#fff;font-weight:400}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.services li{padding:28px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--leaf);font-weight:400}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:24px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.steps li .num{display:block;font-family:var(--display);font-size:2.5rem;color:var(--petal);margin-bottom:6px;line-height:1}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.review{padding:28px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--petal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line;font-family:var(--display);font-style:italic}
+.hours{width:100%;border-collapse:collapse;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today th{color:var(--petal);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);font-size:.85rem;color:var(--leaf)}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;color:#fff;font-weight:400}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--petal);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-weight:400}
+.cta .btn{background:#fff;color:var(--petal)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #1f3328;
+  --g-ink: #f4efe2;
+  --g-muted: color-mix(in srgb, #f4efe2 50%, #1f3328);
+  --g-line: color-mix(in srgb, #f4efe2 12%, #1f3328);
+  --g-card: color-mix(in srgb, #1f3328 70%, #f4efe2 4%);
+  --sans: 'Petrona', 'Sen', system-ui, sans-serif;
+  --serif: 'Petrona', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Kaza Flora &amp; Café</div><nav><a href="#sobre">Sobre</a><a href="#arranjos">Arranjos</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Floricultura · Jardim Sumare, Araçatuba</span>
+    <h1 class="">Kaza Flora &amp; Café: flores para os dias que importam</h1>
+    <p class="intro">Em Jardim Sumare, Araçatuba, arranjos para presente, decoracao e eventos.</p>
+    <a href="#contato" class="btn">Fazer pedido</a>
+    <p class="proof"><strong>4,7</strong> com 751 avaliacoes no Google</p>
+  </div>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="Kaza Flora &amp; Café" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Em Jardim Sumare, Araçatuba, arranjos para presente, decoracao e eventos.</p></section>
+
+<section id="arranjos"><h2>Arranjos</h2><ul class="services"><li><strong>Buque do dia</strong><span>Pronto para retirar ou entregar.</span></li><li><strong>Arranjo sob medida</strong><span>Eventos e decoracao.</span></li><li><strong>Entrega</strong><span>No endereco e horario combinados.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Pedido</strong><div>Por WhatsApp.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Montagem</strong><div>Arranjo no dia.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Entrega</strong><div>Foto da entrega no chat.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">BG</span><div><strong>Beatriz Godina</strong><span class="when">4 semanas atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Amei o lugar, comprei até uma flor. Atendimento rápido e atenciosos, comidas gostosas e preço super acessível. Música ambiente gostosa e tranquila. Voltarei mais vezes</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">AC</span><div><strong>Ana Carolina Granghelli Sisti</strong><span class="when">4 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Lugar bem agradável, comida e café estavam ótimos.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">TY</span><div><strong>Tatiana Y</strong><span class="when">10 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Gostamos do local. As bebidas geladas com café são uma delícia e o café expresso tb! Pelo que os funcionários disseram, o café só é vendido para comércios. Quando chegamos o local estava quente mas logo a funcionária já ligou mais um dos aparelhos de ar condicionado. Recomendo conhecer.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">MG</span><div><strong>MACHINES E GUNS</strong><span class="when">6 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Excelente qualidade e atendimento! Fatias caprichadas de bolos! Muitas opções de bebidas quentes e geladas. Ambiente agradável! Tem opções de presentes pra casa também. Voltaremos sempre!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">LK</span><div><strong>Leticia Kudo</strong><span class="when">4 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Local lindo, aconchegante, tranquilo, comida boa, com bastante opção no cardápio e preço justo. A floricultura é uma graça também e tem bastante opção de presentes e cestas</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class="is-today "><th>Segunda <em>hoje</em></th><td>08:30–19:00</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>08:30–19:00</td></tr><tr class=" "><th>Quinta</th><td>08:30–19:00</td></tr><tr class=" "><th>Sexta</th><td>08:30–19:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" is-closed"><th>Domingo</th><td>Fechado</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Entrega no mesmo dia?</summary><p>Sim, em horarios comerciais.</p></details><details class="faq-item"><summary>Faz para eventos?</summary><p>Sim, com planejamento previo.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 23 fotos</div>
+      <h2>Fotos publicas do Kaza Flora &amp; Café no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 23 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLcBkn61rZZ3bSzaZ81qERowpFnPFOl-e2z7IZoachSecQ_KzKtb4eHrcrG9kZYEqMax9iuykzIuCAeH34qRhHlNkzlQVPuxHatEBzvDKTwh68wIYOKDEaZ9uK-Cm7e5qYUd1A4=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Kaza Flora &amp; Café — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgL-BPWWYhDlId2_ekY1mIppZztZA6n48HMBEsPWTtmRTDtGooQ4A5qUCUf0I8hEl9qfcD5fpaHWabtCYF_3lOFVYSnFzDdLQMCdSb2Njksmj4T2W0GnD3DFb5cezdCFN6NJNohuqef-FmZ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Kaza Flora &amp; Café — Foto de Beatriz Godina no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Beatriz Godina no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjAehvTTEEvoDJ66DA6NEmpVxsXOqCZiT-u2mW6VAz3IGDoA2i_uUUMCTRWsFUwfOvB5uuJT09BMbV04SD5jq54i6X4EBfHDxfv8b2CovNA2XiJEl9Vy83FRNf-ezrmo0RBMy9ERf-dz9A0=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Kaza Flora &amp; Café — Foto de Beatriz Godina no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Beatriz Godina no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgrAlaTyauWadyRTHcKdGO53j1l8KOEPiLacdRwFot55EDnB5QKoIsat2c0oT2mF4HKEveYwS_JXD4fvOCwSDEexXloiXWYw_Aaa1TpfvHSUVnisRiWk5veZBlZHDVAaMI5TDBwlEqc2qEK=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Kaza Flora &amp; Café — Foto de Tatiana Y no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Tatiana Y no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wh9ZfXHy426Zc_C_kcTRZ9QANArpbhbVMDSeVdIJqguejG8MWXrUadWwBvGW9RyNab37xoFavUjXPWHqdQ_1p46rvK8_hGhmFN4zkTRbnB1g8Ins4sw_G5W1phCU_-G7HsMqXEXXv8rBZbl=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgv0bXWjGa_zgqX0yz7dEYfz4J5yqaqKHdakD1EnxCF6_y6xcpg5v5FtTBgoI05aBb_IbDsTF6yjFmeRDk3Og12Vdq-mkc-NVKjuOJLJ2Z0K4PW2XhxIJvtK332XNeZv-ZskiiayAX5CqKY=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-6.jpg" alt="Kaza Flora &amp; Café — Foto de MACHINES E GUNS no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de MACHINES E GUNS no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhJ8n8n-69SYQ1nBPJQ9NPSw7rAIdxtFECHW--6ChFNR8ktAhty7mChCNCwJ-3XDawNZ6Q_nM9971lSfYtpCvNCceAYfXvvJNPsFX6WVHtYzdTjwoNTBMONeGB4wRD3SA8pkCy97Bj_MfcQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-7.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wir9iVGSAyUkFRUTcL6dsU2TmEJzzUwbPiXHq9x5ST0Z8HkxC8Q6JjsejJ0dkg3v2KRBPCm_D082Iazy1Ky4eObokSWWiX-0J54GmHS8BKZBnrshdevm_XsYj7WkEse90VQXXJJO9LdAL8=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-8.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wi_l_JUDcxXZPpnWILDyf5xJO5WY3nxiBOp8sBWjz1IBWe3O9cEfAYvM8ZIsx0n2aIFgv8oWHFqzCjM3DDalhSsEFj23GGXCPJbdWi4_vh-KN8JsY8bpR14tB9xH8jVAEnMpNYWiZCEQ6OR=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-9.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjldwGf3TlEEiEaGiRMbkIKqaSDBEO9I1DaaskiMukHo75znqgg-L238LP68dwjcbjcfTAMZfQPljacpA8c1A_V9SW0T_FpHzXgGvIhDf9OWr1hvjHALctm749XMe1tH3LaF-YsSl4iCw21=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-10.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WiYZDCnAh91TLzwUrmmtKCXnwtj5pdszjNEePu5ZY_qq7BUZhf9onHzmuzjhL-srY5AZzu9w2axvgMTWPUasP2SaCMZsmS270EeWIeQoWHN6hMDwBO6Nfv2bLRB9V-_khV0dt7O7CXfmZg=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-11.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhCYLlquk2hoM-mOB99G25ioozgyJLPloNZ1EHTisHMFBXnSKAVXpIIVbK0obQP7zkGBpS0W7p-GFuDrGbmF9jmTJhoXZrH3wpB2tiTFMGxtg-lIHDlkaRWSndg9_QCt3gzdNqbOKsL--zT=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-12.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgx3q9G6PzfpkWYiNKx_ZJcHKw93jpCy5AMVHraf6Cj_tJEfhHzu8RYi2jwenp6nsbpKJ8QwmMdrjoFCiGLlPN4lM5IjiBNcvqYUh24rIQ1anIqCjBx70Wy4S4hpCnTP3OviQArMr4dv-Q=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-13.jpg" alt="Kaza Flora &amp; Café — Foto de MACHINES E GUNS no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de MACHINES E GUNS no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WimcWiZ1959oiGf7Tg-Vy5ky5YadlYTbBAW06nWKuDbNLuP7Lhbx8EQjvQlnYok5bg1d2aNOOg4CPHV1MSdwJkBlAgbLFr8E7LesGqy3TrahbQwwNXzUEVEKK9AZbqo2hI6XoBFCgCFDij0=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-14.jpg" alt="Kaza Flora &amp; Café — Foto de Beatriz Godina no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Beatriz Godina no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhpPvf0DA8tevJj4mU-yvGyhV9eUqS0OX5527YfYKS8Nzr3_mWT-RCUxwd9_lEYiapzuoNO46Frpx1JAHTmIZJD6akmgqyN9Esqsi3CoQkZGP_fFA1zOUbT-3PZuZlaWC2r31G_WlMaxRjz=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-15.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjaeWPrQasAozFC4gTIdUAjaZH35tZsBWDkD8co9SrvWzCJIM6sMYfW63EMbTgaUDFIdzqPc5MHYHsss4r0IXrjUZobHqiKgNOaky-MqegW16rCUs-5YOEVjmEN3ORb5TKqLtWu-PqIhikT=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-16.jpg" alt="Kaza Flora &amp; Café — Foto de Ana Carolina Granghelli Sisti no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Ana Carolina Granghelli Sisti no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wj2jJsjW3LHEPRxbFMDCCCv198U8eJ5dCSVENA46HZBmEF2k_JT7bYEup3rZLk9iErcTmKsir6j3SOwYbHSy2wmQLFiyi4M6NTudF55jvRbI2Q36jjnu4mIus5y0mRbXletzErNPUawjp0V=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-17.jpg" alt="Kaza Flora &amp; Café — Foto de Beatriz Godina no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Beatriz Godina no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhLhpIQicAkBDE0lLPY8aGHbbYhvhh3vhtRUs0mCJ0Bk4NvNKV-SuAZRbV9Dm1sDWfO5RGF53LubgmcBSL6EHc5cWDaESs4qv0zo7b1OaCr8MNtwNhaPXF8ZY4COXCYS55o_R6ihcvfPPGF=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-18.jpg" alt="Kaza Flora &amp; Café — Foto de Tatiana Y no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Tatiana Y no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgZyZKc86zYctEfoXwzl3u0u4vmKEyIvMFx4zUsRPiwsDcFmeztRUciHBCbuTHkbL5SJBWkOk4ul2eQH2DQKJQskFtk5Km7R3UcbLJUH6VYyNxhmfufqGjkr_AC_WmGsDg8quVycyFR5xg=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-19.jpg" alt="Kaza Flora &amp; Café — Foto de Tatiana Y no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Tatiana Y no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhH3S6ZEmlFtKu3ZGA7sw7VcqbglIP-yVRiC1CAcgvd1G4YjHignsRYrkxrUMGImuk_jVkmKigqxLRW47eJmn1Gx_OEFp4VF_xTky7fw5dMJgf3epGDAD8rTQpp8opJeP-MbEoY7fc2AWc=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-20.jpg" alt="Kaza Flora &amp; Café — Foto de Tatiana Y no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Tatiana Y no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhX291LnUJMtvQNfvTAuvZHe5vAXONonoQYW92-AibMC7RRGCTvgbNGpIHYmItQYxERO2hQanRSwkKdszceXekBfhTELX8987wsobcFN6D3U0bPPRyMqo3F-RsmGMavRqI1oiz42aqthVU=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-21.jpg" alt="Kaza Flora &amp; Café — Foto de Beatriz Godina no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Beatriz Godina no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgMdaGlJaMwV7PZR4VZf-V89MSmi8c0Xmokd9z8Bvh90z8rT_xvVVpp3wC48oHpUqaF2r12IhmSGxra2TdAElvg3lRAVepst5bBee_wSCFvXN48FK3PjKwEdChHwbD1hQNSCmqsSIKzMFfE=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-22.jpg" alt="Kaza Flora &amp; Café — Foto de Leticia Kudo no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Leticia Kudo no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgr2p03rEalbfd3DfZjiN9Dg1-OXwYMXV4voORTY3eDH20SMPEqWA5gmmPxTHz5W6keovPCxpEQz9f2yvlaJ2gFF25X2vINkURgWD6owuSeZBdscHxWAZavT8hac4pfQZFtILbc_9FXfV0=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-23.jpg" alt="Kaza Flora &amp; Café — Foto de Leticia Kudo no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Leticia Kudo no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Cristiano Olsen, 1431, Jardim Sumare, Araçatuba - São Paulo, 16015-515</p>
+        <p><strong>Plus Code:</strong> QHP6+R4 Jardim Sumare, Araçatuba - SP</p>
+        <p><strong>Coordenadas:</strong> -21.2129287, -50.4397192</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.2129287,-50.4397192" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Kaza+Flora+%26+Caf%C3%A9/@-21.20799,-50.43902,13z/data=!4m6!3m5!1s0x949643a32d335031:0x86d994db507ce14a!8m2!3d-21.2129287!4d-50.4397192!16s%2Fg%2F11rscj02g0?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:18991298071">(18) 99129-8071</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5518991298071" target="_blank" rel="noopener">(18) 99129-8071</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Floricultura</li><li>Cafeteria</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,7</span><span class="stars">★★★★★</span></div>
+        <p>751 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:85%"></i></span><span style="text-align:right;color:var(--g-muted)">85%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:8%"></i></span><span style="text-align:right;color:var(--g-muted)">8%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:1%"></i></span><span style="text-align:right;color:var(--g-muted)">1%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:4%"></i></span><span style="text-align:right;color:var(--g-muted)">4%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Kaza+Flora+%26+Caf%C3%A9/@-21.20799,-50.43902,13z/data=!4m6!3m5!1s0x949643a32d335031:0x86d994db507ce14a!8m2!3d-21.2129287!4d-50.4397192!16s%2Fg%2F11rscj02g0?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJMVAzLaNDlpQRSuF8UNuU2YY<br><strong>CID:</strong> 9716961340697665866<br><strong>Data ID:</strong> 0x949643a32d335031:0x86d994db507ce14a<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Kaza Flora &amp; Café (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 14/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Faca seu pedido</h2><a href="https://wa.me/5518991298071" class="btn">Fazer pedido</a></section>
+<footer><div>© 2026 Kaza Flora &amp; Café — Jardim Sumare, Araçatuba</div><div><a href="https://www.google.com/maps/place/Kaza+Flora+%26+Caf%C3%A9/@-21.20799,-50.43902,13z/data=!4m6!3m5!1s0x949643a32d335031:0x86d994db507ce14a!8m2!3d-21.2129287!4d-50.4397192!16s%2Fg%2F11rscj02g0?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kaza Flora & Café","telephone":"(18) 99129-8071","address":{"@type":"PostalAddress","streetAddress":"R. Cristiano Olsen, 1431","addressLocality":"Araçatuba","addressRegion":"São Paulo","postalCode":"16015-515","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.7,"reviewCount":751},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.jpg","assets/foto-6.jpg","assets/foto-7.jpg","assets/foto-8.jpg","assets/foto-9.jpg","assets/foto-10.jpg","assets/foto-11.jpg","assets/foto-12.jpg","assets/foto-13.jpg","assets/foto-14.jpg","assets/foto-15.jpg","assets/foto-16.jpg","assets/foto-17.jpg","assets/foto-18.jpg","assets/foto-19.jpg","assets/foto-20.jpg","assets/foto-21.jpg","assets/foto-22.jpg","assets/foto-23.jpg"],"geo":{"@type":"GeoCoordinates","latitude":-21.2129287,"longitude":-50.4397192},"sameAs":["https://www.google.com/maps/place/Kaza+Flora+%26+Caf%C3%A9/@-21.20799,-50.43902,13z/data=!4m6!3m5!1s0x949643a32d335031:0x86d994db507ce14a!8m2!3d-21.2129287!4d-50.4397192!16s%2Fg%2F11rscj02g0?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Kaza+Flora+%26+Caf%C3%A9/@-21.20799,-50.43902,13z/data=!4m6!3m5!1s0x949643a32d335031:0x86d994db507ce14a!8m2!3d-21.2129287!4d-50.4397192!16s%2Fg%2F11rscj02g0?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJMVAzLaNDlpQRSuF8UNuU2YY / 9716961340697665866 / 0x949643a32d335031:0x86d994db507ce14a","knowsAbout":["Floricultura","Cafeteria"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"08:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"08:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"08:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:30","closes":"19:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"Beatriz Godina"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Amei o lugar, comprei até uma flor. Atendimento rápido e atenciosos, comidas gostosas e preço super acessível. Música ambiente gostosa e tranquila. Voltarei mais vezes","datePublished":"2026-11-14T16:36:07.224722Z"},{"@type":"Review","author":{"@type":"Person","name":"Ana Carolina Granghelli Sisti"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Lugar bem agradável, comida e café estavam ótimos.","datePublished":"2026-08-02T22:34:41.515167Z"},{"@type":"Review","author":{"@type":"Person","name":"Tatiana Y"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Gostamos do local. As bebidas geladas com café são uma delícia e o café expresso tb! Pelo que os funcionários disseram, o café só é vendido para comércios. Quando chegamos o local estava quente mas logo a funcionária já ligou mais um dos aparelhos de ar condicionado. Recomendo conhecer.","datePublished":"2026-01-15T01:02:16.97667Z"},{"@type":"Review","author":{"@type":"Person","name":"MACHINES E GUNS"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Excelente qualidade e atendimento! Fatias caprichadas de bolos! Muitas opções de bebidas quentes e geladas. Ambiente agradável! Tem opções de presentes pra casa também. Voltaremos sempre!","datePublished":"2026-05-26T01:01:40.288386Z"},{"@type":"Review","author":{"@type":"Person","name":"Leticia Kudo"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Local lindo, aconchegante, tranquilo, comida boa, com bastante opção no cardápio e preço justo. A floricultura é uma graça também e tem bastante opção de presentes e cestas","datePublished":"2026-07-16T21:32:40.717838Z"}]}</script>
+</body>
+</html>
